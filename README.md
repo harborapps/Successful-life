@@ -8,7 +8,7 @@ A private, simple personal-development companion for Android (Flutter), plus an 
 
 ## Download a test build
 
-Install the latest APK from the [Releases page](../../releases). Install `successful-life-arm64.apk`, which works on almost every phone made since about 2017 (very old 32-bit phones are not supported). **iPhone:** use the web app at https://jbecher728.github.io/Successful-life/ (open in Safari, tap Share, then Add to Home Screen). A native iOS app is planned for later. Android will ask you to allow installs from your browser or file manager.
+Install the latest APK from the [Releases page](../../releases). Install `successful-life-arm64.apk`, which works on almost every phone made since about 2017 (very old 32-bit phones are not supported). **iPhone:** use the web app at https://harborapps.github.io/Successful-life/ (open in Safari, tap Share, then Add to Home Screen). A native iOS app is planned for later. Android will ask you to allow installs from your browser or file manager.
 
 ## Principles
 

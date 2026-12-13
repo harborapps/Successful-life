@@ -27,7 +27,7 @@ const updateNotes = <UpdateNote>[
 ];
 
 /// Always points at the newest release (each build is published as the latest release).
-const apkUrl = 'https://github.com/jbecher728/Successful-life/releases/latest/download/successful-life-arm64.apk';
+const apkUrl = 'https://github.com/harborapps/Successful-life/releases/latest/download/successful-life-arm64.apk';
 
 const dataNoteText =
     'This web version saves everything only in this browser, on this device. Nothing is sent to any server, so no one else can see it, and it also cannot be recovered for you.\n\n'
