@@ -5,6 +5,7 @@ import 'common.dart';
 import 'goal_actions.dart';
 import 'planner.dart';
 import 'reset_plans.dart';
+import 'unstuck.dart';
 import 'store.dart';
 import 'theme.dart';
 
@@ -291,6 +292,25 @@ class _ResetPageState extends State<ResetPage> {
           const Text('Morning: what have I learned to put up with? If nothing changes, what does an average day look like in five years? What do I want in three years, and what is one thing that person does this week?\n\nDaytime: now and then ask, what am I avoiding? Am I doing this for me, or for someone else\'s approval?\n\nEvening: why was I really stuck? Write "I refuse to become..." and "I am building toward...". Then pick three actions for tomorrow and block time for them.', style: TextStyle(fontSize: 13)),
         ]),
         const SizedBox(height: 4),
+        _card('Get unstuck', 'Four tools for when you know what to do but keep not doing it.', [
+          for (final t in <(IconData, String, String, Widget Function())>[
+            (Icons.psychology_alt_outlined, 'Rewrite a belief', 'Test a limiting belief against the evidence and rewrite it', () => BeliefsPage(prefs: p)),
+            (Icons.ac_unit, 'Daily discomfort', 'One small hard thing a day, with a streak', () => DiscomfortPage(prefs: p)),
+            (Icons.hourglass_bottom, 'Hesitation audit', 'List what you are putting off, then start one in five minutes', () => HesitationPage(prefs: p)),
+            (Icons.handshake_outlined, 'Accountability', 'Send your weekly goals to someone who will check in', () => AccountabilityPage(prefs: p)),
+          ])
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(t.$1, color: const Color(0xFF21877C)),
+              title: Text(t.$2, style: const TextStyle(fontWeight: FontWeight.w600)),
+              subtitle: Text(t.$3),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () async {
+                await Navigator.push(context, MaterialPageRoute(builder: (_) => t.$4()));
+                if (mounted) setState(() {});
+              },
+            ),
+        ]),
         _card('A daily routine', 'Six small habits that build discipline. Add them to Goals as repeating daily goals and tick them off there.', [
           for (final r in routineSet) Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: Text('• ${r.$1}')),
           const SizedBox(height: 8),

@@ -449,7 +449,7 @@ class _AreasPageState extends State<AreasPage> {
                     contentPadding: EdgeInsets.zero,
                     leading: Icon(Icons.restart_alt, color: a.color),
                     title: const Text('Reset toolkit', style: TextStyle(fontWeight: FontWeight.w600)),
-                    subtitle: const Text('Instead of scrolling, daily routine, step-by-step plans, life check'),
+                    subtitle: const Text('Get unstuck tools, instead of scrolling, daily routine, step-by-step plans'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ResetPage(prefs: p))),
                   ),
