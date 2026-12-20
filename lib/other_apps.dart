@@ -11,7 +11,7 @@ const familyApps = <FamilyApp>[
       'https://github.com/harborapps/Successful-life/releases/latest/download/successful-life-arm64.apk'),
   FamilyApp('bodizen', 'BodiZen', 'Strength, stretching and pain relief in one calm app.', 'https://harborapps.github.io/BodiZen/',
       'https://github.com/harborapps/BodiZen/releases/latest/download/bodizen-arm64.apk'),
-  FamilyApp('spark', 'Spark', 'Random ideas, one tap at a time: hooks, small growth actions and things to create.', 'https://harborapps.github.io/Spark/',
+  FamilyApp('spark', 'Spark', 'Learn about people: social life, dating, repairing relationships and speaking clearly, plus random ideas.', 'https://harborapps.github.io/Spark/',
       'https://github.com/harborapps/Spark/releases/latest/download/app-release.apk'),
 ];
 

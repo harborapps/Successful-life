@@ -104,6 +104,16 @@ const growthStatements = <String, List<GStatement>>{
     GStatement('I stay calm when someone sees things differently from me.', 'Take one slow breath before replying to a disagreement.'),
     GStatement('People tell me when something is bothering them.', 'Ask someone, "Is there anything on your mind lately?"'),
   ],
+  'discipline': [
+    GStatement('I wake at a steady time most days.', 'Set one wake time for the whole week, weekends included.'),
+    GStatement('I keep my phone out of the first part of my morning.', 'Charge your phone outside the bedroom tonight.'),
+    GStatement('I do my most important task before distractions.', 'Choose tomorrow\'s first task tonight.'),
+    GStatement('I finish what I start.', 'Finish one small thing you left half done.'),
+    GStatement('I plan my week.', 'Do the Sunday 10-minute plan in the Reset toolkit.'),
+    GStatement('After a miss, I get back on track the next day.', 'Do a smaller version today instead of skipping.'),
+    GStatement('I spend little time scrolling without meaning to.', 'Use the Instead of scrolling ideas once today.'),
+    GStatement('I move my body most days.', 'Take a 10-minute walk today.'),
+  ],
   'spiritual': [
     GStatement('I know what matters most to me.', 'Write down your top three values.'),
     GStatement('My daily choices mostly match those values.', 'Pick one choice today that reflects a value.'),
@@ -121,6 +131,7 @@ const _choices = ['Not like me', 'A little like me', 'Somewhat like me', 'Mostly
 /// Extra check-ins that sit beside the six areas: id -> (title, area it belongs to).
 const extraTests = <String, (String, String)>{
   'follow': ('Focus and follow-through', 'intellectual'),
+  'discipline': ('Daily discipline', 'physical'),
   'energy': ('Energy and overwhelm', 'emotional'),
   'admin': ('Life admin', 'work'),
   'understand': ('Understanding others', 'social'),

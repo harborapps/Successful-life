@@ -449,7 +449,7 @@ class _AreasPageState extends State<AreasPage> {
                     contentPadding: EdgeInsets.zero,
                     leading: Icon(Icons.restart_alt, color: a.color),
                     title: const Text('Reset toolkit', style: TextStyle(fontWeight: FontWeight.w600)),
-                    subtitle: const Text('Instead of scrolling, open loops, life check, fresh start'),
+                    subtitle: const Text('Instead of scrolling, daily routine, step-by-step plans, life check'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ResetPage(prefs: p))),
                   ),
@@ -475,6 +475,16 @@ class _AreasPageState extends State<AreasPage> {
                     subtitle: const Text('A weekly question and a guided evening'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => QuestionsPage(prefs: p))),
+                  ),
+                if (a.id == 'social')
+                  ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(Icons.bolt, color: a.color),
+                    title: const Text('Go deeper in Spark', style: TextStyle(fontWeight: FontWeight.w600)),
+                    subtitle: const Text('Our people app: social life, dating, repairing relationships and speaking clearly'),
+                    trailing: const Icon(Icons.open_in_new, size: 18),
+                    onTap: () => launchUrl(Uri.parse(familyApps.firstWhere((x) => x.id == 'spark').web), mode: LaunchMode.externalApplication),
                   ),
                 const Text('Ideas to try', style: TextStyle(fontWeight: FontWeight.w600)),
                 for (final idea in a.ideas.take(5))

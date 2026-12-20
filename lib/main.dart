@@ -27,6 +27,7 @@ import 'goal_actions.dart';
 import 'today_extras.dart';
 import 'onboarding.dart';
 import 'export.dart';
+import 'program90.dart';
 
 final notifications = FlutterLocalNotificationsPlugin();
 const tasks = <String>[
@@ -278,6 +279,7 @@ class _HomePageState extends State<HomePage> {
     Text('DAY $day OF 90  •  WEEK ${week+1}',style:const TextStyle(fontWeight:FontWeight.w700,color:Color(0xFF21877C))),
     IdentityLine(prefs:prefs!,onChanged:()=>setState((){})),
     _goalsCard(),
+    Program90Card(prefs:prefs!,day:day,onChanged:()=>setState((){})),
     TodayNudges(prefs:prefs!,onChanged:()=>setState((){})),
     const SizedBox(height:10),LinearProgressIndicator(value:day/90,minHeight:8,borderRadius:BorderRadius.circular(8)),
     const SizedBox(height:16),_quoteCard(),const SizedBox(height:12),_nudgeCard(),
@@ -323,7 +325,8 @@ class _HomePageState extends State<HomePage> {
       Text('$completedDays',style:const TextStyle(fontSize:54,fontWeight:FontWeight.bold)),const Text('days with completed actions'),const SizedBox(height:8),Text('${(prefs!.getStringList('ex_log')??<String>[]).length} workouts finished'),const SizedBox(height:16),
       Text('Day $day of 90'),const SizedBox(height:8),LinearProgressIndicator(value:day/90,minHeight:10),
       const SizedBox(height:16),const Text('Missing a day never resets your progress.'),
-    ])),const SizedBox(height:12),title('Weekly focus'),
+    ])),
+    Card(elevation:0,color:cardBg(context),margin:const EdgeInsets.only(top:12),child:ListTile(leading:const Icon(Icons.flag_outlined,color:Color(0xFF21877C)),title:const Text('Audit and check-ins',style:TextStyle(fontWeight:FontWeight.w700)),subtitle:const Text('Your starting point, a check-in every 15 days and the day 90 review.'),trailing:const Icon(Icons.chevron_right),onTap:()async{await Navigator.push(context,MaterialPageRoute(builder:(_)=>Program90Page(prefs:prefs!,day:day)));if(mounted)setState((){});})),const SizedBox(height:12),title('Weekly focus'),
     ...List.generate(13,(i)=>ListTile(leading:CircleAvatar(child:Text('${i+1}')),title:Text(themes[i]),subtitle:Text('Days ${i*7+1}–${((i+1)*7).clamp(1,90)}'),trailing:Icon(i<week?Icons.check_circle_outline:i==week?Icons.radio_button_checked:Icons.circle_outlined))),
   ]);}
   Widget _settings()=>ListView(padding:const EdgeInsets.all(18),children:[

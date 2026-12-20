@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'common.dart';
 import 'goal_actions.dart';
 import 'planner.dart';
+import 'reset_plans.dart';
 import 'store.dart';
 import 'theme.dart';
 
@@ -290,6 +291,37 @@ class _ResetPageState extends State<ResetPage> {
           const Text('Morning: what have I learned to put up with? If nothing changes, what does an average day look like in five years? What do I want in three years, and what is one thing that person does this week?\n\nDaytime: now and then ask, what am I avoiding? Am I doing this for me, or for someone else\'s approval?\n\nEvening: why was I really stuck? Write "I refuse to become..." and "I am building toward...". Then pick three actions for tomorrow and block time for them.', style: TextStyle(fontSize: 13)),
         ]),
         const SizedBox(height: 4),
+        _card('A daily routine', 'Six small habits that build discipline. Add them to Goals as repeating daily goals and tick them off there.', [
+          for (final r in routineSet) Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: Text('• ${r.$1}')),
+          const SizedBox(height: 8),
+          FilledButton.tonalIcon(
+            onPressed: () async {
+              final n = await addRoutineSet(p);
+              if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(n == 0 ? 'Already in your goals.' : 'Added $n daily goals. Find them under Today > Goals.')));
+            },
+            icon: const Icon(Icons.repeat),
+            label: const Text('Add as daily goals'),
+          ),
+          const SizedBox(height: 6),
+          const Text('Missed a day? Never miss two in a row. On a bad day, do a smaller version.', style: TextStyle(fontSize: 12, color: Colors.grey)),
+        ]),
+        _card('Step-by-step plans', 'Open one, tick steps as you go, and add any step to your goals.', [
+          for (final plan in resetPlans)
+            Builder(builder: (_) {
+              final total = plan.sections.fold<int>(0, (a, s) => a + s.steps.length);
+              final d = planDone(p, plan.id).length;
+              return ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(plan.title, style: const TextStyle(fontWeight: FontWeight.w600)),
+                subtitle: Text(d == 0 ? plan.blurb : '$d of $total steps done', maxLines: 2, overflow: TextOverflow.ellipsis),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () async {
+                  await Navigator.push(context, MaterialPageRoute(builder: (_) => PlanPage(plan: plan, prefs: p)));
+                  if (mounted) setState(() {});
+                },
+              );
+            }),
+        ]),
         const Text('Ideas here come from common self-improvement and habit research, reworded. They are not therapy or medical advice. If you feel low or overwhelmed for weeks, please talk with someone you trust or a professional.', style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: Colors.grey)),
       ]),
     );
