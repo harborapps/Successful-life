@@ -42,7 +42,7 @@ Physical, Intellectual, Emotional, Social, Occupational & financial, and Spiritu
 - **Calm** breathing timer, **rough-day mode** (gentler plan, 988 / findahelpline.com), **focus timer**, **7-day challenges**.
 - **Letters to future me** delivered by notification on a date you pick.
 - **Reset toolkit** (Emotional area): instead-of-scrolling ideas, a daily routine you can add as repeating goals, eight step-by-step plans (weekend, 14-day, 30-day, Sunday plan, tired-evening, night shutdown, 7-day mind reset, last 31 days), open loops, a stop-doing list and a ten-part life check.
-- **90-day audit and check-ins:** an honest opening audit, a check-in every 15 days and a day 90 review shown next to where you started (Today, and Progress > Audit and check-ins).
+- **90-day audit and check-ins:** an honest opening audit, a monthly focus checklist (Cut, Foundation, Raise the bar), a daily 90-day question in the Journal, a check-in every 15 days and a day 90 review shown next to where you started (Today, and Progress > Audit and check-ins).
 - **Add to my goals** buttons on exercises and Connect questions, a monthly **backup reminder**, **dark mode** and larger text.
 
 ## Customization and safety

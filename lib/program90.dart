@@ -163,7 +163,7 @@ class _Program90PageState extends State<Program90Page> {
       ),
     );
     if (ok != true) return;
-    for (final k in [_auditKey, _reviewKey, _checkKey]) {
+    for (final k in [_auditKey, _reviewKey, _checkKey, _tasksKey]) {
       await p.remove(k);
     }
     setState(() {});
@@ -180,7 +180,8 @@ class _Program90PageState extends State<Program90Page> {
         IconButton(tooltip: 'Clear for a new 90 days', onPressed: _clear, icon: const Icon(Icons.delete_outline)),
       ]),
       body: ListView(padding: const EdgeInsets.all(18), children: [
-        Text('Day ${widget.day} of 90. An honest audit to start, a check-in every 15 days and a review at the end.', style: const TextStyle(fontSize: 15, height: 1.4)),
+        Text('Day ${widget.day} of 90. An honest audit to start, a focus for each month, a check-in every 15 days and a review at the end.', style: const TextStyle(fontSize: 15, height: 1.4)),
+        MonthFocusCard(prefs: p, day: widget.day),
         const SizedBox(height: 12),
         _box([
           const Text('Your starting point', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
@@ -264,4 +265,98 @@ class _AnswersPageState extends State<_AnswersPage> {
           FilledButton(onPressed: () => Navigator.pop(context, [for (final c in _c) c.text.trim()]), child: const Text('Save')),
         ]),
       );
+}
+
+// ---------- Monthly focus ----------
+
+const _tasksKey = 'cq_p90_tasks';
+
+const monthFocus = <(String, String, List<String>)>[
+  ('Month 1: Cut', 'Remove what holds you back.', [
+    'Cut back social media to a set time',
+    'Drop one bad habit completely',
+    'Step back from one draining person or group',
+    'Wake up at the same time every day',
+    'Finish at least one important task every day',
+  ]),
+  ('Month 2: Foundation', 'Become someone you can count on.', [
+    'Set a simple morning routine',
+    'Set a simple evening routine',
+    'Pick 3 daily non-negotiables and track them',
+    'Follow the plan without bargaining with yourself',
+  ]),
+  ('Month 3: Raise the bar', 'Set clear standards and stretch.', [
+    'Set a clear money goal',
+    'Set a clear work or skill goal',
+    'Set a personal growth goal',
+    'Take on one new responsibility',
+    'Add one harder habit',
+  ]),
+];
+
+/// Daily 90-day questions, used in the Journal.
+const ninetyPrompts = <String>[
+  'Where did I keep my word to myself today?',
+  'What pulled me off track, and what will I do differently?',
+  'What am I avoiding right now?',
+  'One honest sentence about today.',
+  'What small win can I count today?',
+  'Who did I want to be today, and was I?',
+  'What did I do today that moved me toward the life I want?',
+];
+
+String ninetyPromptFor(int day) => ninetyPrompts[(day - 1) % ninetyPrompts.length];
+
+int monthOf(int day) => ((day - 1) ~/ 30).clamp(0, 2).toInt();
+
+Set<String> _tasks(Store p) => _list(p, _tasksKey).toSet();
+
+class MonthFocusCard extends StatefulWidget {
+  final Store prefs;
+  final int day;
+  const MonthFocusCard({super.key, required this.prefs, required this.day});
+  @override
+  State<MonthFocusCard> createState() => _MonthFocusCardState();
+}
+
+class _MonthFocusCardState extends State<MonthFocusCard> {
+  Future<void> _toggle(String id, bool on) async {
+    final s = _tasks(widget.prefs);
+    on ? s.add(id) : s.remove(id);
+    await widget.prefs.setString(_tasksKey, jsonEncode(s.toList()));
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final m = monthOf(widget.day);
+    final (title, focus, items) = monthFocus[m];
+    final done = _tasks(widget.prefs);
+    final n = [for (var i = 0; i < items.length; i++) if (done.contains('$m:$i')) i].length;
+    return Card(
+      elevation: 0,
+      color: cardBg(context),
+      margin: const EdgeInsets.only(top: 10),
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          leading: const Icon(Icons.checklist_rtl, color: Color(0xFF21877C)),
+          title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+          subtitle: Text('$focus  $n of ${items.length} done'),
+          childrenPadding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+          children: [
+            for (var i = 0; i < items.length; i++)
+              CheckboxListTile(
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: done.contains('$m:$i'),
+                onChanged: (v) => _toggle('$m:$i', v ?? false),
+                title: Text(items[i]),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }

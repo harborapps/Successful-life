@@ -280,6 +280,7 @@ class _HomePageState extends State<HomePage> {
     IdentityLine(prefs:prefs!,onChanged:()=>setState((){})),
     _goalsCard(),
     Program90Card(prefs:prefs!,day:day,onChanged:()=>setState((){})),
+    MonthFocusCard(prefs:prefs!,day:day),
     TodayNudges(prefs:prefs!,onChanged:()=>setState((){})),
     const SizedBox(height:10),LinearProgressIndicator(value:day/90,minHeight:8,borderRadius:BorderRadius.circular(8)),
     const SizedBox(height:16),_quoteCard(),const SizedBox(height:12),_nudgeCard(),
@@ -303,6 +304,11 @@ class _HomePageState extends State<HomePage> {
       title:Text(extraOn(prefs!,'areas')?'TODAY’S PROMPT  •  ${areaPromptFor(DateTime.now()).$1.short.toUpperCase()}':'TODAY’S PROMPT',style:TextStyle(fontSize:12,fontWeight:FontWeight.bold,color:Color(0xFFB7791F))),
       subtitle:Text(dailyPrompt(),style:const TextStyle(fontSize:16,height:1.3)),
       trailing:TextButton(onPressed:(){if(!journal.text.contains(dailyPrompt())){journal.text='${dailyPrompt()}\n${journal.text}';journal.selection=TextSelection.collapsed(offset:journal.text.length);save();}},child:const Text('Use')),
+    )),
+    Card(elevation:0,color:tint(context,const Color(0xFFE8F4F2)),child:ListTile(
+      title:Text('90-DAY QUESTION  •  DAY $day',style:const TextStyle(fontSize:12,fontWeight:FontWeight.bold,color:Color(0xFF21877C))),
+      subtitle:Text(ninetyPromptFor(day),style:const TextStyle(fontSize:16,height:1.3)),
+      trailing:TextButton(onPressed:(){final q=ninetyPromptFor(day);if(!journal.text.contains(q)){journal.text='$q\n${journal.text}';journal.selection=TextSelection.collapsed(offset:journal.text.length);save();}},child:const Text('Use')),
     )),
     panel(Column(children:[
       _rating('Mood',mood,(v){setState(()=>mood=v);save();}),
