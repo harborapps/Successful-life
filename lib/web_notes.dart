@@ -11,6 +11,7 @@ class UpdateNote {
 
 /// Newest first. Only the latest five are shown.
 const updateNotes = <UpdateNote>[
+  UpdateNote('u1.6', 'Overthinking prompts', 'In the Journal, tap "Overthinking? Pick a prompt" for 20 questions that help when your mind keeps replaying conversations or running what-ifs.'),
   UpdateNote('u1.5', 'Get unstuck', 'New in the Reset toolkit (Emotional area): rewrite a limiting belief against the evidence, a daily discomfort challenge with a streak, a hesitation audit for things you keep putting off, and an accountability check-in that sends your weekly goals to someone you trust. Plus four short lessons to go with them.'),
   UpdateNote('u1.4', 'Plans, check-ins and 25 lessons', 'The 90-day program now starts with an honest audit, gives each month a focus checklist (Cut, Foundation, Raise the bar), adds a daily 90-day question in the Journal and a check-in every 15 days and ends with a review beside where you started. The Reset toolkit gains a daily routine you can add as goals and eight step-by-step plans. 25 new short lessons across the areas, and a Daily discipline check-in. Moved over from Spark, which now focuses on people.'),
   UpdateNote('u1.3', 'Fitness is now BodiZen', 'Exercises, body tracking and pain and tension relief moved to their own app, BodiZen. Under About you can open it, and our other apps, in the browser or as an Android APK. Shell keeps the Calm minute in the Emotional area.'),

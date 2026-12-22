@@ -27,6 +27,7 @@ import 'goal_actions.dart';
 import 'today_extras.dart';
 import 'onboarding.dart';
 import 'export.dart';
+import 'overthinking.dart';
 import 'program90.dart';
 
 final notifications = FlutterLocalNotificationsPlugin();
@@ -310,6 +311,7 @@ class _HomePageState extends State<HomePage> {
       subtitle:Text(ninetyPromptFor(day),style:const TextStyle(fontSize:16,height:1.3)),
       trailing:TextButton(onPressed:(){final q=ninetyPromptFor(day);if(!journal.text.contains(q)){journal.text='$q\n${journal.text}';journal.selection=TextSelection.collapsed(offset:journal.text.length);save();}},child:const Text('Use')),
     )),
+    Align(alignment:Alignment.centerLeft,child:TextButton.icon(onPressed:()async{final q=await pickOverthinkingPrompt(context);if(q!=null&&!journal.text.contains(q)){journal.text='$q\n${journal.text}';journal.selection=TextSelection.collapsed(offset:journal.text.length);save();}},icon:const Icon(Icons.cyclone),label:const Text('Overthinking? Pick a prompt'))),
     panel(Column(children:[
       _rating('Mood',mood,(v){setState(()=>mood=v);save();}),
       _rating('Energy',energy,(v){setState(()=>energy=v);save();}),

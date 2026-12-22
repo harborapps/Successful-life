@@ -40,6 +40,7 @@ Physical, Intellectual, Emotional, Social, Occupational & financial, and Spiritu
 - **Weekly review** with a summary, three reflection questions and a shareable image card (numbers only, no personal text).
 - **Hatching egg** progress, **mood patterns**, **"I am becoming..."** line and a **journal prompt** each day.
 - **Calm** breathing timer, **rough-day mode** (gentler plan, 988 / findahelpline.com), **focus timer**, **7-day challenges**.
+- **Overthinking prompts** in the Journal: 20 questions for replaying conversations, what-ifs and the inner critic.
 - **Letters to future me** delivered by notification on a date you pick.
 - **Reset toolkit** (Emotional area): Get unstuck tools (rewrite a limiting belief against the evidence, a daily discomfort challenge with a streak, a hesitation audit, and an accountability check-in that shares your weekly goals), instead-of-scrolling ideas, a daily routine you can add as repeating goals, eight step-by-step plans (weekend, 14-day, 30-day, Sunday plan, tired-evening, night shutdown, 7-day mind reset, last 31 days), open loops, a stop-doing list and a ten-part life check.
 - **90-day audit and check-ins:** an honest opening audit, a monthly focus checklist (Cut, Foundation, Raise the bar), a daily 90-day question in the Journal, a check-in every 15 days and a day 90 review shown next to where you started (Today, and Progress > Audit and check-ins).
