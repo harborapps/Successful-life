@@ -158,7 +158,7 @@ class _HomePageState extends State<HomePage> {
   String get today => dateKey(DateTime.now());
   String get dailyTask {
     if(day<=14)return tasks[day-1];
-    final prompts=['Choose one small action for ${themes[week].toLowerCase()}.','Take that action today.','Remove one obstacle.','Practice the skill for ten minutes.','Notice what improved.','Repeat what worked.','Review and plan the next week.'];
+    final prompts=['Choose one small action to ${themes[week].toLowerCase()}.','Take that action today.','Remove one obstacle.','Practice the skill for ten minutes.','Notice what improved.','Repeat what worked.','Review and plan the next week.'];
     return prompts[(day-1)%7];
   }
   void _refreshDay(){
